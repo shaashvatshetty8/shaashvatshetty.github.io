@@ -2,459 +2,269 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Shaashvat Shetty | CS &amp; Statistics @ UMD</title>
-<meta name="description" content="Shaashvat Shetty — Computer Science and Statistics at the University of Maryland, graduating December 2026. Software engineering, machine learning and research projects.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaashvat Shetty</title>
+<meta name="description" content="Shaashvat Shetty — Computer Science and Statistics at the University of Maryland. Research on efficient multimodal LLM systems and LLM-guided formula discovery.">
 <meta name="author" content="Shaashvat Shetty">
-<meta property="og:title" content="Shaashvat Shetty | CS &amp; Statistics @ UMD">
-<meta property="og:description" content="Computer Science and Statistics at the University of Maryland. Software engineering, machine learning and research projects.">
+<meta property="og:title" content="Shaashvat Shetty">
+<meta property="og:description" content="Computer Science and Statistics at the University of Maryland.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236f9bff'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' font-weight='700' fill='%230b0c0f' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css?v=4">
-<script>
-  (function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-</script>
-<noscript><style>.reveal{opacity:1!important;transform:none!important}[role="tabpanel"][hidden]{display:block!important}.tabs{display:none}</style></noscript>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%234338ca'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='19' fill='%23ffffff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --text: #1e1f24;
+    --muted: #6b6f7a;
+    --line: #e7e8ee;
+    --indigo: #4338ca;  --indigo-soft: #eef0ff;
+    --teal:   #0f766e;  --teal-soft:   #e6f6f3;
+    --amber:  #b45309;  --amber-soft:  #fdf3e6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #fbfbfd;
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .layout { display: flex; max-width: 1120px; margin: 0 auto; }
+
+  /* ---------- Sidebar (fixed while the right side scrolls) ---------- */
+  aside {
+    position: sticky; top: 0; align-self: flex-start;
+    width: 320px; height: 100vh; flex-shrink: 0;
+    padding: 64px 36px 36px 40px;
+    display: flex; flex-direction: column;
+  }
+  .panel {
+    background: linear-gradient(160deg, #eef0ff 0%, #f1f8f6 100%);
+    border-radius: 20px;
+    padding: 32px 28px 28px;
+  }
+  .panel img {
+    width: 148px; height: 148px; border-radius: 50%; object-fit: cover; display: block;
+    border: 4px solid #fff; box-shadow: 0 0 0 2px var(--indigo);
+    margin-bottom: 20px;
+  }
+  .panel h1 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 27px; line-height: 1.2; margin: 0 0 6px; }
+  .panel .role { color: var(--muted); font-size: 14.5px; line-height: 1.5; margin: 0 0 20px; }
+  .panel nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  .panel nav a {
+    font-size: 14px; padding: 5px 12px; border-radius: 999px;
+    background: #fff; color: var(--indigo); border: 1px solid #d9dcf7;
+    transition: background .15s, color .15s;
+  }
+  .panel nav a:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+  .toc { margin-top: 28px; padding-left: 8px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .toc a { color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .toc a::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .toc a:hover { color: var(--text); }
+
+  /* ---------- Scrolling content ---------- */
+  main { flex: 1; min-width: 0; max-width: 740px; padding: 72px 40px 64px 16px; }
+
+  .intro { font-size: 17.5px; line-height: 1.65; margin: 0 0 56px; }
+  .intro p { margin: 0 0 12px; }
+
+  section { margin-bottom: 52px; scroll-margin-top: 40px; }
+  h2 {
+    display: flex; align-items: center; gap: 12px;
+    font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 23px;
+    margin: 0 0 16px; color: var(--c);
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .research   { --c: var(--indigo); --soft: var(--indigo-soft); }
+  .projects   { --c: var(--teal);   --soft: var(--teal-soft); }
+  .experience { --c: var(--amber);  --soft: var(--amber-soft); }
+
+  .work {
+    display: block; position: relative;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 22px 16px 24px; margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  .work::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--c); opacity: .35; transition: opacity .15s;
+  }
+  a.work:hover { border-color: var(--c); box-shadow: 0 6px 20px -12px var(--c); transform: translateY(-1px); }
+  a.work:hover::before { opacity: 1; }
+
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .title { font-weight: 600; font-size: 16.5px; }
+  .title .arrow { color: var(--c); margin-left: 6px; display: inline-block; transition: transform .15s; }
+  a.work:hover .arrow { transform: translate(2px, -2px); }
+  .when { color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 1px; }
+  .work p { margin: 8px 0 0; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tags span {
+    font-size: 12.5px; padding: 2px 10px; border-radius: 999px;
+    background: var(--soft); color: var(--c);
+  }
+  .tags .go { background: transparent; color: var(--muted); padding-left: 2px; }
+
+  footer { color: var(--muted); font-size: 13px; padding-top: 4px; }
+
+  @media (max-width: 860px) {
+    .layout { display: block; }
+    aside { position: static; width: auto; height: auto; padding: 24px 18px 0; }
+    .panel { display: grid; grid-template-columns: auto 1fr; gap: 0 20px; align-items: center; padding: 22px; }
+    .panel img { width: 96px; height: 96px; margin: 0; grid-row: span 2; }
+    .panel nav { grid-column: 1 / -1; margin-top: 18px; }
+    .panel .role { margin: 0; }
+    .toc { display: none; }
+    main { padding: 36px 18px 48px; }
+    .work { padding: 16px 18px 14px 20px; }
+    .head { flex-direction: column; gap: 0; }
+  }
+</style>
 </head>
 <body>
-<div class="bg-field" aria-hidden="true"></div>
-<div class="bg-grid" aria-hidden="true"></div>
+<div class="layout">
 
-<header class="site-header">
-  <div class="wrap">
-    <div class="nav">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">S</span>
-        <span>Shaashvat Shetty<br><span class="brand-sub">CS + Statistics, UMD</span></span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="research.html">Research</a>
-        <a href="#experience">Experience</a>
-        <a href="projects.html">Projects</a>
-        <a href="teaching.html">Teaching</a>
-        <a href="#about">About</a>
+  <aside>
+    <div class="panel">
+      <img src="1725014462228.jpeg" alt="Shaashvat Shetty" width="148" height="148">
+      <div>
+        <h1>Shaashvat Shetty</h1>
+        <p class="role">CS + Statistics, University of Maryland</p>
+      </div>
+      <nav>
+        <a href="mailto:sshetty@terpmail.umd.edu">Email</a>
+        <a href="https://github.com/shaashvatshetty8">GitHub</a>
+        <a href="https://www.linkedin.com/in/shaashvat-shetty-a21027296/">LinkedIn</a>
+        <a href="Shaashvat_Shetty_Resume_2026.pdf">Résumé</a>
       </nav>
-      <div class="nav-actions">
-        <button class="icon-btn" data-theme-toggle type="button" aria-label="Toggle colour theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-        <button class="icon-btn menu-toggle" data-menu-toggle type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-        <a class="btn btn-primary btn-sm" href="Shaashvat_Shetty_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          Résumé
-        </a>
-      </div>
     </div>
-  </div>
-  <nav class="mobile-menu" id="mobileMenu" hidden aria-label="Mobile">
-    <a href="research.html">Research</a>
-    <a href="#experience">Experience</a>
-    <a href="projects.html">Projects</a>
-    <a href="teaching.html">Teaching</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="scroll-bar" aria-hidden="true"></div>
-</header>
-
-<main>
-
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <span class="status-pill"><span class="dot" aria-hidden="true"></span> B.S. Computer Science + B.S. Statistics &middot; graduating December 2026</span>
-          <h1>Hi, I'm <span class="grad">Shaashvat</span>.</h1>
-          <p class="hero-role">&gt; <span id="roleText" data-words="Computer Science + Statistics at Maryland|Software engineering and machine learning|Network automation at Juniper Networks|Hackathon hardware and fine-tuned models"></span><span class="cursor" aria-hidden="true"></span></p>
-          <p class="hero-lede">
-            I'm a Computer Science and Statistics student at the <strong>University of Maryland</strong>,
-            graduating in December 2026. I like building things where the hard part is knowing whether they
-            actually work — a network tool that has to be right about hundreds of nodes, a model that has to
-            sound like a person, a benchmark that has to survive its own controls.
-          </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#projects">
-              See what I've built
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
-            </a>
-            <a class="btn btn-ghost" href="#contact">Get in touch</a>
-          </div>
-          <div class="hero-meta">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> College Park, MD</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-10 6L2 7"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg> sshetty@terpmail.umd.edu</span>
-          </div>
-        </div>
-
-        <div class="portrait-frame reveal">
-          <img class="portrait" src="1725014462228.jpeg" alt="Portrait of Shaashvat Shetty" width="200" height="200">
-        </div>
-      </div>
+    <div class="toc">
+      <a href="#research" style="--c: var(--indigo)">Research</a>
+      <a href="#projects" style="--c: var(--teal)">Projects</a>
+      <a href="#experience" style="--c: var(--amber)">Experience</a>
     </div>
-  </section>
+  </aside>
 
-  <!-- ============ EXPERIENCE ============ -->
-  <section id="experience" class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Experience</span>
-        <h2>Where I've worked</h2>
-        <p>Research on model efficiency and symbolic discovery, plus production network tooling and computer vision.</p>
-      </div>
-
-      <div class="timeline">
-
-        <div class="tl-item is-current reveal">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <div class="tl-top">
-              <span class="tl-role">CRA-WP DREU Undergraduate Researcher</span>
-              <span class="tl-date">Summer 2026</span>
-            </div>
-            <div class="tl-org">University of Maryland, College Park <span class="advisor">&mdash; Advisor: Prof. Bahar Asgari</span></div>
-            <ul class="tl-list">
-              <li>Investigated KV-cache sparsity in vision-language models to cut the memory overhead visual tokens add during multimodal inference.</li>
-              <li>Built a Python / PyTorch / Hugging Face profiling pipeline capturing Key and Value tensors across all 36 decoder layers of Qwen2.5-VL, over 1,050 samples from TextVQA, COCO and ImageNet on the UMIACS Nexus GPU cluster.</li>
-              <li>Extended Mustafar's text-token analysis to visual tokens, finding the same magnitude concentration and outlier-channel structure across modalities.</li>
-              <li>Showed magnitude pruning cuts visual Key-cache storage by up to 80% at near-dense accuracy, while random pruning at equal sparsity degrades badly.</li>
-            </ul>
-            <a class="tlink" href="research.html">Read the full write-up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7m0 0H8m9 0v9"/></svg></a>
-          </div>
-        </div>
-
-        <div class="tl-item is-current reveal">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <div class="tl-top">
-              <span class="tl-role">Research Assistant &mdash; AI for Materials Discovery</span>
-              <span class="tl-date">Aug 2025 &ndash; present</span>
-            </div>
-            <div class="tl-org">University of Maryland, College Park <span class="advisor">&mdash; Advisor: Prof. Haizhao Yang</span></div>
-            <ul class="tl-list">
-              <li>Studying how AI can accelerate materials discovery by generating interpretable mathematical formulas instead of black-box predictions.</li>
-              <li>Comparing Monte Carlo Tree Search against LLM-based symbolic regression as search strategies for structure-property relationships.</li>
-              <li>Building pipelines that generate, score and analyse symbolic expressions across accuracy, complexity and search efficiency.</li>
-              <li>Co-authoring a paper on when LLM-guided search actually beats traditional tree search.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl-item reveal">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <div class="tl-top">
-              <span class="tl-role">Software Engineering Intern</span>
-              <span class="tl-date">Jun &ndash; Sep 2024</span>
-            </div>
-            <div class="tl-org">Juniper Networks &mdash; Sunnyvale, CA</div>
-            <ul class="tl-list">
-              <li>Built a Python network-automation CLI for CLOS architectures that validates EVPN-VXLAN connectivity, taking troubleshooting from hours to under ten seconds.</li>
-              <li>Added a second command that explains failures by naming likely misconfigurations, such as VLAN mismatches and interface issues.</li>
-              <li>Validated the workflow across multi-leaf/spine topologies with hundreds of nodes, and wrote the tests and documentation for team handoff.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl-item reveal">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <div class="tl-card">
-            <div class="tl-top">
-              <span class="tl-role">Computer Vision Intern</span>
-              <span class="tl-date">Jun &ndash; Aug 2022</span>
-            </div>
-            <div class="tl-org">UCSC Science Internship Program &mdash; Santa Cruz, CA</div>
-            <ul class="tl-list">
-              <li>Built a drone-navigation system driven by natural-language commands, pairing object detection with text-to-object matching.</li>
-              <li>Benchmarked YOLOv5 against YOLOv3 and chose YOLOv3 for roughly 35% faster inference on constrained hardware.</li>
-              <li>Made command parsing robust to synonym variation using cosine similarity, with no retraining.</li>
-            </ul>
-            <div style="display:flex;gap:16px;flex-wrap:wrap">
-              <a class="tlink" href="https://prezi.com/p/gyevliu1xxti/?present=1" target="_blank" rel="noopener noreferrer">Presentation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7m0 0H8m9 0v9"/></svg></a>
-              <a class="tlink" href="https://github.com/ShaashvatShetty/Vln_objectDetection" target="_blank" rel="noopener noreferrer">Repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7m0 0H8m9 0v9"/></svg></a>
-            </div>
-          </div>
-        </div>
-
-      </div>
+  <main>
+    <div class="intro">
+      <p>I'm finishing a B.S. in Computer Science and Statistics at UMD this December, and starting an M.S. in Computer Science there in spring 2027.</p>
+      <p>I'm a researcher in the Computer Architecture and Systems Lab (CASL) at UMD, advised by Prof. Bahar Asgari, where I work on making multimodal LLMs cheaper to run by compressing their KV cache. I also use LLM agents to discover interpretable formulas for materials science.</p>
     </div>
-  </section>
 
-  <!-- ============ PROJECTS ============ -->
-  <section id="projects" class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Selected projects</span>
-        <h2>Things I've built</h2>
-        <p>Hackathon hardware, fine-tuned language models, and statistical benchmarking. Filter by what you care about.</p>
-      </div>
+    <section id="research" class="research">
+      <h2>Research</h2>
 
-      <div class="filters reveal" role="group" aria-label="Filter projects">
-        <button class="chip is-on" data-filter="all" aria-pressed="true" type="button">All</button>
-        <button class="chip" data-filter="llm" aria-pressed="false" type="button">LLMs</button>
-        <button class="chip" data-filter="ml" aria-pressed="false" type="button">Machine learning</button>
-        <button class="chip" data-filter="systems" aria-pressed="false" type="button">Systems</button>
-        <button class="chip" data-filter="hardware" aria-pressed="false" type="button">Hardware</button>
-      </div>
-
-      <div class="proj-grid">
-
-        <!-- HeyDoug -->
-        <article class="card proj reveal" data-tags="llm hardware systems">
-          <div class="proj-body">
-            <div class="proj-top">
-              <span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg></span>
-              <div>
-                <h3>HeyDoug &mdash; multilingual code tutor</h3>
-                <div class="proj-when">Bitcamp 2026 &middot; April 2026</div>
-              </div>
-            </div>
-            <p>A VS Code extension and Raspberry Pi rig. Hold a physical button, describe your bug out loud in English or Spanish, and Doug highlights the offending line in your editor while explaining the fix back to you in your own language.</p>
-            <ul class="proj-hi">
-              <li>Gemini 2.0 Flash reads up to 25 workspace files and returns the file, line and explanation as JSON</li>
-              <li>ElevenLabs speech-to-text and text-to-speech; DeepL for English&harr;Spanish in both directions</li>
-              <li>GPIO button and language switch on a Pi post jobs to MongoDB; the extension polls that queue</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Gemini</span><span class="tag">ElevenLabs</span><span class="tag">MongoDB</span><span class="tag">Raspberry Pi</span>
-            </div>
-            <div class="proj-links">
-              <a class="tlink" href="https://github.com/jordanabe23/bitcamp2026-vscode-extension" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7m0 0H8m9 0v9"/></svg></a>
-              <a class="tlink" href="projects.html#heydoug">Details</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Chatbot -->
-        <article class="card proj reveal" data-tags="llm ml">
-          <div class="proj-body">
-            <div class="proj-top">
-              <span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg></span>
-              <div>
-                <h3>Personal-style chatbot</h3>
-                <div class="proj-when">Fine-tuning pipeline &middot; private dataset</div>
-              </div>
-            </div>
-            <p>An end-to-end pipeline that turns a personal message archive into a chat-format training set, fine-tunes a small Llama model on it with QLoRA, and serves the result locally behind a web UI that imitates a phone messaging app.</p>
-            <ul class="proj-hi">
-              <li>Parser strips tapbacks, attachments and link previews, then merges consecutive messages into turns</li>
-              <li>Sliding three-turn context window over 212 conversations yields 3,050 instruction pairs, split 90/10</li>
-              <li>4-bit QLoRA on Llama-3.2-3B-Instruct via Unsloth and PEFT; served by FastAPI with the adapter loaded at runtime</li>
-            </ul>
-            <div class="note">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-              <span>The dataset is private personal correspondence. It is never published, never committed, and stays on one machine &mdash; only the code and the method are shared.</span>
-            </div>
-            <div class="proj-links">
-              <a class="tlink" href="chatbot.html">Full write-up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Fashion MNIST -->
-        <article class="card proj reveal" data-tags="ml">
-          <div class="proj-body">
-            <div class="proj-top">
-              <span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
-              <div>
-                <h3>Fashion-MNIST model benchmark</h3>
-                <div class="proj-when">STAT 426 &middot; May 2025</div>
-              </div>
-            </div>
-            <p>A controlled comparison of seven classifiers on the same task, from support vector machines to a convolutional network, scored on more than raw accuracy.</p>
-            <ul class="proj-hi">
-              <li>PCA, five-fold cross-validation and confusion matrices across every model</li>
-              <li>A hand-built CNN reached 91.05% accuracy, beating the classical baselines</li>
-              <li>Trade-off analysis covering training cost against accuracy gained</li>
-            </ul>
-            <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">scikit-learn</span></div>
-            <div class="proj-links">
-              <a class="tlink" href="stat426_final_report.pdf" target="_blank" rel="noopener noreferrer">Report <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7m0 0H8m9 0v9"/></svg></a>
-              <a class="tlink" href="report_Fashion_MNIST.pdf" target="_blank" rel="noopener noreferrer">Notebook <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7m0 0H8m9 0v9"/></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Map matching -->
-        <article class="card proj reveal" data-tags="systems ml">
-          <div class="proj-body">
-            <div class="proj-top">
-              <span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3z"/><path d="M9 4v13M15 7v13"/></svg></span>
-              <div>
-                <h3>GPS map-matching study</h3>
-                <div class="proj-when">CMSC 396H Honors &middot; 2025</div>
-              </div>
-            </div>
-            <p>Four map-matching algorithms implemented from scratch and tested against each other across environments they are each supposed to be good at.</p>
-            <ul class="proj-hi">
-              <li>Synthetic GPS trajectories generated with controlled noise to imitate real receiver error</li>
-              <li>Dense urban canyons against sparse rural road networks, scored on the same metrics</li>
-            </ul>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Algorithms</span><span class="tag">Geospatial</span></div>
-            <div class="proj-links">
-              <a class="tlink" href="CMSC396H_Final_Report.pdf" target="_blank" rel="noopener noreferrer">Report <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7m0 0H8m9 0v9"/></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- VLN drone -->
-        <article class="card proj reveal" data-tags="ml hardware">
-          <div class="proj-body">
-            <div class="proj-top">
-              <span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v6.8M12 15.2V22M2 12h6.8M15.2 12H22"/></svg></span>
-              <div>
-                <h3>Language-guided drone navigation</h3>
-                <div class="proj-when">UCSC SIP &middot; Summer 2022</div>
-              </div>
-            </div>
-            <p>Tell a drone to find something in plain English and have it actually look for that thing, by bridging a detector's fixed label set to open-ended language.</p>
-            <ul class="proj-hi">
-              <li>YOLOv3 chosen over YOLOv5 for about 35% faster inference on constrained hardware</li>
-              <li>Cosine similarity over word embeddings absorbs synonym variation without any retraining</li>
-            </ul>
-            <div class="tags"><span class="tag">Python</span><span class="tag">YOLOv3</span><span class="tag">NLP</span></div>
-            <div class="proj-links">
-              <a class="tlink" href="https://github.com/ShaashvatShetty/Vln_objectDetection" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7m0 0H8m9 0v9"/></svg></a>
-              <a class="tlink" href="https://prezi.com/p/gyevliu1xxti/?present=1" target="_blank" rel="noopener noreferrer">Slides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7m0 0H8m9 0v9"/></svg></a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SKILLS ============ -->
-  <section id="skills" class="section--tight">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Toolkit</span>
-        <h2>What I work with</h2>
-      </div>
-      <div class="skill-grid">
-        <div class="card skill-card reveal">
-          <h4>Languages</h4>
-          <div class="tags">
-            <span class="tag tag--accent">Python</span><span class="tag tag--accent">C</span><span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">Bash</span><span class="tag">Rust</span><span class="tag">Go</span><span class="tag">OCaml</span><span class="tag">R</span><span class="tag">SAS</span><span class="tag">MATLAB</span><span class="tag">HTML/CSS</span>
-          </div>
+      <div class="work">
+        <div class="head">
+          <span class="title">L-DRAGO: shrinking the image KV cache</span>
+          <span class="when">2026 – now</span>
         </div>
-        <div class="card skill-card reveal">
-          <h4>ML &amp; research</h4>
-          <div class="tags">
-            <span class="tag tag--accent">PyTorch</span><span class="tag tag--accent">Hugging Face</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">Matplotlib</span><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">Jupyter</span><span class="tag">YOLOv3</span>
-          </div>
-        </div>
-        <div class="card skill-card reveal">
-          <h4>Systems &amp; infrastructure</h4>
-          <div class="tags">
-            <span class="tag tag--accent">GPU memory optimisation</span><span class="tag tag--accent">LLM inference</span><span class="tag">KV-cache analysis</span><span class="tag">CUDA</span><span class="tag">Triton</span><span class="tag">Git</span><span class="tag">JUnit</span><span class="tag">EVPN-VXLAN</span><span class="tag">BGP</span><span class="tag">Raspberry Pi</span>
-          </div>
-        </div>
+        <div class="sub">CASL Lab, UMD · Advisor: Prof. Bahar Asgari</div>
+        <p>A training-free system for Qwen2.5-VL-7B that evicts the least useful image tokens, then prunes the Key and Value entries of the ones that remain. At about 90% estimated image-KV storage savings, it keeps 3 to 17 points more accuracy than token eviction alone on all five benchmarks.</p>
+        <div class="tags"><span>Qwen2.5-VL-7B</span><span>KV-cache compression</span><span>PyTorch</span></div>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ TEACHING TEASER ============ -->
-  <section class="section--tight">
-    <div class="wrap">
-      <a class="card reveal" href="teaching.html" style="display:block;text-decoration:none">
-        <div class="card-body" style="display:grid;gap:22px;align-items:center;grid-template-columns:1fr">
-          <div>
-            <span class="eyebrow">Teaching</span>
-            <h3 style="margin-bottom:.4em">Eleven lessons, one high-school Python club</h3>
-            <p style="color:var(--ink-2);margin-bottom:14px;max-width:62ch">
-              As club president I wrote and taught a full introductory Python curriculum, from the first
-              <code style="font-family:var(--mono);font-size:.86em">print</code> statement through loops, sets and
-              object-oriented programming, plus notes on AI fundamentals and an ethics paper. Every slide deck is public.
-            </p>
-            <span class="tlink">See the curriculum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span>
-          </div>
+      <a class="work" href="DREU_KV_Cache_Pruning_Report.pdf">
+        <div class="head">
+          <span class="title">Pruning visual tokens in the KV cache<span class="arrow">↗</span></span>
+          <span class="when">Summer 2026</span>
         </div>
+        <div class="sub">CRA-WP DREU at CASL Lab, UMD · Advisor: Prof. Bahar Asgari</div>
+        <p>Profiled Qwen2.5-VL's KV cache across all 36 layers and showed that up to 80% of visual Key entries can be pruned by magnitude while keeping near-dense accuracy on TextVQA and DocVQA. This became a co-authored paper and the starting point for L-DRAGO.</p>
+        <div class="tags"><span>PyTorch</span><span>Hugging Face</span><span>UMIACS Nexus</span><span class="go">Paper (PDF)</span></div>
       </a>
-    </div>
-  </section>
 
-  <!-- ============ ABOUT ============ -->
-  <section id="about" class="section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">About</span>
-        <h2>A bit more context</h2>
-      </div>
-      <div class="prose reveal">
-        <p>
-          I am finishing dual bachelor's degrees in Computer Science and Statistics at the University of
-          Maryland and will graduate in December 2026. My coursework has given me a strong foundation across
-          algorithms, machine learning, computer systems, probability, and statistics, while my research has
-          pushed me to apply those ideas to open-ended problems in AI.
-        </p>
-        <p>
-          Relevant coursework includes advanced data structures, algorithms, data science and machine learning,
-          computer systems, domain-specific architectures, generative AI agents, and applied probability and
-          statistics.
-        </p>
-        <p>
-          Outside of academics, I swim, play chess, and practice Bharatanatyam, a classical Indian dance form
-          that has taught me discipline, patience, and persistence.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" class="section">
-    <div class="wrap">
-      <div class="contact-card reveal">
-        <span class="eyebrow" style="margin-inline:auto">Get in touch</span>
-        <h2>Let's talk</h2>
-        <p style="color:var(--ink-2);max-width:56ch;margin-inline:auto">
-          I'm always glad to hear about internships, new-grad roles, or a project worth building.
-          The fastest way to reach me is email.
-        </p>
-        <div class="contact-links">
-          <a class="btn btn-primary" href="mailto:sshetty@terpmail.umd.edu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-10 6L2 7"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg>
-            sshetty@terpmail.umd.edu
-          </a>
-          <a class="btn btn-ghost" href="https://github.com/shaashvatshetty8" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.38-3.88-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-            GitHub
-          </a>
-          <a class="btn btn-ghost" href="Shaashvat_Shetty_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">Résumé (PDF)</a>
+      <a class="work" href="https://github.com/AutoResearch-Factory/AutoSR">
+        <div class="head">
+          <span class="title">LLM-guided formula discovery for materials<span class="arrow">↗</span></span>
+          <span class="when">2025 – 2026</span>
         </div>
+        <div class="sub">UMD · Advisor: Prof. Haizhao Yang</div>
+        <p>LLM agents propose and review short formulas for material properties while tree search picks which ideas to refine. I extended it to 7,547 lithium-garnet substitutions and 3,217 ion-migration pathways, found a data leak that made a 0.1032 eV model look like 0.0087 eV, and reached 0.0650 eV with a beam search against 0.0821 for SISSO.</p>
+        <div class="tags"><span>LLM agents</span><span>Monte Carlo tree search</span><span>Symbolic regression</span><span class="go">GitHub</span></div>
+      </a>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2>Projects</h2>
+
+      <div class="work">
+        <div class="head">
+          <span class="title">Flutter: a local AI planner</span>
+          <span class="when">2026</span>
+        </div>
+        <p>A Chrome extension that pulls in Canvas assignments and Google Calendar events. You tell a local Qwen3-8B agent what to add, move or delete instead of filling in forms, and everything stays on your machine.</p>
+        <div class="tags"><span>Chrome extension</span><span>Ollama</span><span>Qwen3-8B</span></div>
       </div>
-    </div>
-  </section>
 
-</main>
+      <a class="work" href="https://github.com/shaashvatshetty8/personal-style-chatbot">
+        <div class="head">
+          <span class="title">A chatbot that texts like me<span class="arrow">↗</span></span>
+        </div>
+        <p>Llama-3.2-3B fine-tuned with QLoRA on 50,000+ of my own iMessages so it replies in my tone, with a small web interface for talking to it.</p>
+        <div class="tags"><span>Llama-3.2-3B</span><span>QLoRA</span><span class="go">GitHub</span></div>
+      </a>
 
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <div style="font-family:var(--display);font-weight:600;color:var(--ink);margin-bottom:4px">Shaashvat Shetty</div>
-      <div class="footer-note">Computer Science + Statistics, University of Maryland &middot; &copy; 2026</div>
-    </div>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="research.html">Research</a>
-      <a href="projects.html">Projects</a>
-      <a href="teaching.html">Teaching</a>
-      <a href="Shaashvat_Shetty_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
-      <a href="https://github.com/shaashvatshetty8" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.chess.com/member/shaashvatshetty" target="_blank" rel="noopener noreferrer">Chess.com</a>
-      <a href="mailto:sshetty@terpmail.umd.edu">Email</a>
-    </nav>
-  </div>
-</footer>
+      <a class="work" href="https://github.com/jordanabe23/bitcamp2026-vscode-extension">
+        <div class="head">
+          <span class="title">HeyDoug<span class="arrow">↗</span></span>
+          <span class="when">Bitcamp 2026</span>
+        </div>
+        <p>Press a button on a Raspberry Pi, describe your bug out loud in English or Spanish, and a VS Code extension highlights the line and explains the fix in your language.</p>
+        <div class="tags"><span>VS Code</span><span>Gemini</span><span>Raspberry Pi</span><span class="go">GitHub</span></div>
+      </a>
 
-<button class="to-top" type="button" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
-</button>
+      <a class="work" href="CMSC396H_Final_Report.pdf">
+        <div class="head">
+          <span class="title">GPS map matching under noise<span class="arrow">↗</span></span>
+          <span class="when">2025</span>
+        </div>
+        <p>Four map-matching algorithms built from scratch and tested on noisy synthetic GPS traces in city and rural road networks.</p>
+        <div class="tags"><span>Python</span><span>Algorithms</span><span class="go">Report (PDF)</span></div>
+      </a>
+    </section>
 
-<script src="assets/site.js?v=4"></script>
+    <section id="experience" class="experience">
+      <h2>Experience</h2>
+
+      <div class="work">
+        <div class="head">
+          <span class="title">Juniper Networks</span>
+          <span class="when">Summer 2024</span>
+        </div>
+        <div class="sub">Software Engineering Intern · Sunnyvale, CA</div>
+        <p>A Python CLI that checks EVPN-VXLAN connectivity across hundreds of leaf and spine nodes and pinpoints VLAN, interface and routing misconfigurations, cutting troubleshooting from hours to under 10 seconds.</p>
+        <div class="tags"><span>Python</span><span>EVPN-VXLAN</span><span>Network automation</span></div>
+      </div>
+
+      <div class="work">
+        <div class="head">
+          <span class="title">Grader, MATH 423: Linear Optimization</span>
+          <span class="when">2026 – now</span>
+        </div>
+        <div class="sub">UMD Department of Mathematics</div>
+        <p>Write grading rubrics, grade homework, and answer students' questions about the expected approach.</p>
+      </div>
+
+      <a class="work" href="https://github.com/ShaashvatShetty/Vln_objectDetection">
+        <div class="head">
+          <span class="title">UC Santa Cruz<span class="arrow">↗</span></span>
+          <span class="when">Summer 2022</span>
+        </div>
+        <div class="sub">Computer Vision Intern</div>
+        <p>Drone navigation from plain-English commands, matching what you ask for to what a YOLOv3 detector can see.</p>
+        <div class="tags"><span>YOLOv3</span><span>NLP</span><span class="go">GitHub</span></div>
+      </a>
+    </section>
+
+    <footer>© 2026 Shaashvat Shetty</footer>
+  </main>
+
+</div>
 </body>
 </html>
