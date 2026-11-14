@@ -34,8 +34,8 @@
   /* ---------- Sidebar (fixed while the right side scrolls) ---------- */
   aside {
     position: sticky; top: 0; align-self: flex-start;
-    width: 320px; height: 100vh; flex-shrink: 0;
-    padding: 64px 36px 36px 40px;
+    width: 336px; height: 100vh; flex-shrink: 0;
+    padding: 64px 28px 36px 32px;
     display: flex; flex-direction: column;
   }
   .panel {
@@ -48,8 +48,17 @@
     border: 4px solid #fff; box-shadow: 0 0 0 2px var(--indigo);
     margin-bottom: 20px;
   }
-  .panel h1 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 27px; line-height: 1.2; margin: 0 0 6px; }
-  .panel .role { color: var(--muted); font-size: 14.5px; line-height: 1.5; margin: 0 0 20px; }
+  .panel .name { font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 27px; line-height: 1.2; margin: 0 0 6px; }
+  .panel .role { color: var(--muted); font-size: 14.5px; line-height: 1.5; margin: 0 0 14px; }
+  .panel .lab {
+    font-size: 13.5px; line-height: 1.5; margin: 0 0 20px;
+    padding: 9px 10px 9px 11px; border-radius: 10px;
+    background: rgba(255,255,255,.7); border-left: 3px solid var(--indigo);
+  }
+  .panel .lab a { color: var(--indigo); font-weight: 600; }
+  .panel .lab a:hover { text-decoration: underline; }
+  .panel .lab span { color: var(--muted); }
+  .panel .lab span a { color: inherit; font-weight: normal; white-space: nowrap; }
   .panel nav { display: flex; flex-wrap: wrap; gap: 8px; }
   .panel nav a {
     font-size: 14px; padding: 5px 12px; border-radius: 999px;
@@ -68,6 +77,8 @@
 
   .intro { font-size: 17.5px; line-height: 1.65; margin: 0 0 56px; }
   .intro p { margin: 0 0 12px; }
+  .hello { font-family: Georgia, "Times New Roman", serif; font-weight: normal; font-size: 36px; line-height: 1.2; margin: 0 0 18px; color: var(--text); }
+  .hello::after { content: ""; display: block; width: 48px; height: 3px; border-radius: 2px; margin-top: 14px; background: linear-gradient(90deg, var(--indigo), var(--teal)); }
 
   section { margin-bottom: 52px; scroll-margin-top: 40px; }
   h2 {
@@ -116,11 +127,13 @@
     .layout { display: block; }
     aside { position: static; width: auto; height: auto; padding: 24px 18px 0; }
     .panel { display: grid; grid-template-columns: auto 1fr; gap: 0 20px; align-items: center; padding: 22px; }
-    .panel img { width: 96px; height: 96px; margin: 0; grid-row: span 2; }
+    .panel img { width: 96px; height: 96px; margin: 0; }
+    .panel .lab { grid-column: 1 / -1; margin: 18px 0 0; }
     .panel nav { grid-column: 1 / -1; margin-top: 18px; }
     .panel .role { margin: 0; }
     .toc { display: none; }
     main { padding: 36px 18px 48px; }
+    .hello { font-size: 29px; }
     .work { padding: 16px 18px 14px 20px; }
     .head { flex-direction: column; gap: 0; }
   }
@@ -133,9 +146,10 @@
     <div class="panel">
       <img src="1725014462228.jpeg" alt="Shaashvat Shetty" width="148" height="148">
       <div>
-        <h1>Shaashvat Shetty</h1>
+        <p class="name">Shaashvat Shetty</p>
         <p class="role">CS + Statistics, University of Maryland</p>
       </div>
+      <p class="lab">Researcher, <a href="https://casl.cs.umd.edu/">CASL Lab</a><br><span>Advisor: <a href="https://cs.umd.edu/~bahar/">Prof. Bahar Asgari</a></span></p>
       <nav>
         <a href="mailto:sshetty@terpmail.umd.edu">Email</a>
         <a href="https://github.com/shaashvatshetty8">GitHub</a>
@@ -152,6 +166,7 @@
 
   <main>
     <div class="intro">
+      <h1 class="hello">Hi, I'm Shaashvat Shetty</h1>
       <p>I'm finishing a B.S. in Computer Science and Statistics at UMD this December, and starting an M.S. in Computer Science there in spring 2027.</p>
       <p>I'm a researcher in the Computer Architecture and Systems Lab (CASL) at UMD, advised by Prof. Bahar Asgari, where I work on making multimodal LLMs cheaper to run by compressing their KV cache. I also use LLM agents to discover interpretable formulas for materials science.</p>
     </div>
@@ -179,14 +194,14 @@
         <div class="tags"><span>PyTorch</span><span>Hugging Face</span><span>UMIACS Nexus</span><span class="go">Paper (PDF)</span></div>
       </a>
 
-      <a class="work" href="https://github.com/AutoResearch-Factory/AutoSR">
+      <a class="work" href="https://github.com/shaashvatshetty8/materials_research/tree/metal-nonmetal-sr/metal-nonmetal">
         <div class="head">
           <span class="title">LLM-guided formula discovery for materials<span class="arrow">↗</span></span>
           <span class="when">2025 – 2026</span>
         </div>
         <div class="sub">UMD · Advisor: Prof. Haizhao Yang</div>
         <p>LLM agents propose and review short formulas for material properties while tree search picks which ideas to refine. I extended it to 7,547 lithium-garnet substitutions and 3,217 ion-migration pathways, found a data leak that made a 0.1032 eV model look like 0.0087 eV, and reached 0.0650 eV with a beam search against 0.0821 for SISSO.</p>
-        <div class="tags"><span>LLM agents</span><span>Monte Carlo tree search</span><span>Symbolic regression</span><span class="go">GitHub</span></div>
+        <div class="tags"><span>LLM agents</span><span>Monte Carlo tree search</span><span>Symbolic regression</span><span class="go">My code (GitHub)</span></div>
       </a>
     </section>
 
