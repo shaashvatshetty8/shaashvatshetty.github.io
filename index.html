@@ -190,8 +190,8 @@
           <span class="when">Summer 2026</span>
         </div>
         <div class="sub">CRA-WP DREU at CASL Lab, UMD · Advisor: Prof. Bahar Asgari</div>
-        <p>Profiled Qwen2.5-VL's KV cache across all 36 layers and showed that up to 80% of visual Key entries can be pruned by magnitude while keeping near-dense accuracy on TextVQA and DocVQA. This became a co-authored paper and the starting point for L-DRAGO.</p>
-        <div class="tags"><span>PyTorch</span><span>Hugging Face</span><span>UMIACS Nexus</span><span class="go">Paper (PDF)</span></div>
+        <p>Profiled the KV cache of Qwen2.5-VL-3B across all 36 decoder layers, then built a live bitmap-compressed cache. At 70% Key / 80% Value sparsity it cuts stored cache memory by 55–57% with under two points of accuracy loss on TextVQA and DocVQA. Written up as the manuscript “Profiling and Pruning Visual-Token KV Caches in Qwen2.5-VL”, and the starting point for L-DRAGO.</p>
+        <div class="tags"><span>PyTorch</span><span>Triton</span><span>UMIACS Nexus</span><span class="go">Manuscript (PDF)</span></div>
       </a>
 
       <a class="work" href="https://github.com/shaashvatshetty8/materials_research/tree/metal-nonmetal-sr/metal-nonmetal">
